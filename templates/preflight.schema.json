@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S06 Scientific Artwork Preflight Report (s06-preflight/v1)",
+  "type": "object",
+  "required": [
+    "file_name",
+    "all_pass",
+    "checks",
+    "summary",
+    "external_software_compatibility"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "s06-preflight/v1"
+    },
+    "file_name": {
+      "type": "string"
+    },
+    "file_path": {
+      "type": "string"
+    },
+    "spec_path": {
+      "type": "string"
+    },
+    "plot_script": {
+      "type": "string"
+    },
+    "all_pass": {
+      "type": "boolean",
+      "description": "True if and only if every check entry in `checks` has `pass == true`."
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["required", "measured", "pass"],
+        "properties": {
+          "required": {},
+          "measured": {},
+          "pass": { "type": "boolean" },
+          "method": { "type": "string" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total_checks", "passed_checks", "failed_checks", "warnings"],
+      "properties": {
+        "total_checks": { "type": "integer" },
+        "passed_checks": { "type": "integer" },
+        "failed_checks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "embedded_images_audit": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "external_software_compatibility": {
+      "type": "object",
+      "required": ["verified_in_external_gui_software", "note"],
+      "properties": {
+        "verified_in_external_gui_software": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "measurement_tools": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

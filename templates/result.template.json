@@ -1,0 +1,33 @@
+{
+  "case_id": "<exact case_id from /input/case.json or spec JSON>",
+  "topic_id": "S06",
+  "status": "completed",
+  "file_name": "<exact file_name from requirement JSON>",
+  "format": "TIFF | PDF | EPS",
+  "preflight_file": "preflight.json",
+  "all_pass": true,
+  "summary": {
+    "total_checks": 0,
+    "passed_checks": 0,
+    "failed_checks": [],
+    "all_pass": true
+  },
+  "artifacts": {
+    "artwork": {
+      "path": "<exact file_name>",
+      "bytes": 0,
+      "sha256": "<sha256>"
+    },
+    "preflight": {
+      "path": "preflight.json",
+      "bytes": 0,
+      "sha256": "<sha256>"
+    }
+  },
+  "provenance": {
+    "skill": "scientific-artwork-export-preflight",
+    "script": "export_artwork.py",
+    "measurement_tools": []
+  },
+  "limitations": []
+}
